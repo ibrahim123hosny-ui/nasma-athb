@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نسمة عذب | تحدي الإخوة للتسبيح اليومي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:linear-gradient(135deg,#ecfdf5 0%,#f0f9ff 50%,#fdf2f8 100%);--card:rgba(255,255,255,.85);--card-b:rgba(255,255,255,.9);--tx:#0f172a;--mu:#64748b;--chip:#f1f5f9;--inp:#fff;--bd:#e2e8f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:linear-gradient(135deg,#052e24 0%,#0b1f2e 50%,#2a1226 100%);--card:rgba(15,30,30,.82);--card-b:rgba(255,255,255,.1);--tx:#f1f5f9;--mu:#94a3b8;--chip:rgba(255,255,255,.08);--inp:#10201f;--bd:rgba(255,255,255,.14)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:linear-gradient(135deg,#052e24 0%,#0b1f2e 50%,#2a1226 100%);--card:rgba(15,30,30,.82);--card-b:rgba(255,255,255,.1);--tx:#f1f5f9;--mu:#94a3b8;--chip:rgba(255,255,255,.08);--inp:#10201f;--bd:rgba(255,255,255,.14)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Tajawal',Tahoma,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;-webkit-tap-highlight-color:transparent;user-select:none;overflow-x:hidden}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--card-b);box-shadow:0 10px 30px -12px rgba(6,78,59,.25)}
+.mu{color:var(--mu)}.chip{background:var(--chip)}
+.orb{transition:transform .12s cubic-bezier(.34,1.56,.64,1)}.orb:active{transform:scale(.92) translateY(3px)}
+.fl{position:fixed;pointer-events:none;z-index:40;animation:up 1.6s ease-out forwards}
+@keyframes up{0%{opacity:1;transform:translateY(0) scale(.8)}100%{opacity:0;transform:translateY(-150px) scale(1.3)}}
+select,input{background:var(--inp);color:var(--tx);border:1px solid var(--bd)}
+</style>
+</head>
+<body class="pb-10">
+<div class="max-w-2xl mx-auto px-3.5 pt-4 flex flex-col gap-4">
+
+<header class="card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+  <div class="flex items-center gap-3">
+    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center text-xl shadow-md">🌿</div>
+    <div>
+      <h1 style="font-family:Amiri,serif" class="text-2xl font-bold leading-none">نسمة عذب</h1>
+      <p id="dateLbl" class="text-xs mu mt-1"></p>
+    </div>
+  </div>
+  <div class="flex items-center gap-2">
+    <div class="chip rounded-2xl px-3 py-1.5 text-center"><span class="block text-[10px] font-bold mu">مجموع اليوم</span><b id="totDay" class="tabular-nums">0</b></div>
+    <div class="chip rounded-2xl px-3 py-1.5 text-center"><span class="block text-[10px] font-bold mu">الإجمالي</span><b id="totAll" class="tabular-nums">0</b></div>
+    <button id="sndBtn" class="chip w-10 h-10 rounded-2xl text-lg" aria-label="الصوت">🔊</button>
+  </div>
+</header>
+
+<div id="banner" class="hidden card rounded-2xl p-3 text-xs font-bold text-amber-600"></div>
+
+<nav class="card rounded-2xl p-1.5 grid grid-cols-2 gap-1.5">
+  <button id="t1" class="py-2.5 rounded-xl font-bold text-sm bg-emerald-600 text-white">📿 التسبيح والتحدي</button>
+  <button id="t2" class="py-2.5 rounded-xl font-bold text-sm">📅 السجل اليومي</button>
+</nav>
+
+<section id="v1" class="flex flex-col gap-4">
+  <div class="card rounded-3xl p-4">
+    <h2 class="text-sm font-extrabold mb-3">👥 اختر اسمك للبدء:</h2>
+    <div id="sibs" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+  </div>
+
+  <div class="card rounded-3xl p-4 text-center">
+    <select id="dhikr" class="w-full rounded-2xl py-2.5 px-3 font-bold text-sm text-center mb-2"></select>
+    <div id="dhikrTxt" style="font-family:Amiri,serif" class="text-2xl sm:text-3xl font-bold py-2 leading-relaxed"></div>
+    <div class="inline-flex gap-2 px-3.5 py-1 rounded-full chip text-xs font-bold mb-4">يُسبّح الآن: <span id="who"></span></div>
+    <div class="relative flex items-center justify-center my-1">
+      <button id="orb" aria-label="سبّح" class="orb w-40 h-40 rounded-full text-white flex flex-col items-center justify-center shadow-xl border-4 border-white/70">
+        <span id="oIcon" class="text-2xl"></span>
+        <span id="oCnt" class="text-4xl font-black tabular-nums leading-none">0</span>
+        <span class="text-[11px] font-bold opacity-90 mt-1">تسبيحة اليوم</span>
+      </button>
+      <button id="undo" class="absolute left-2 bottom-1 chip rounded-2xl px-3 py-2 text-xs font-extrabold text-rose-500 border border-rose-300/50">↩️ تراجع -1</button>
+    </div>
+    <p class="text-[11px] mu mt-3">اضغط على الدائرة أو زر المسافة لتسجيل تسبيحتك 🐦🌸</p>
+  </div>
+
+  <div class="card rounded-3xl p-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div><h2 class="text-base font-extrabold">🏆 ترتيب التحدي اليومي</h2><p class="text-[11px] mu">يتحدّث مباشرة لكل الإخوة</p></div>
+      <button id="share" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-2xl">📲 نسخ ملخص اليوم</button>
+    </div>
+    <div id="board" class="flex flex-col gap-3"></div>
+  </div>
+</section>
+
+<section id="v2" class="hidden flex-col gap-4">
+  <div class="card rounded-3xl p-4">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-base font-extrabold">📜 سجل الأيام السابقة</h2>
+      <span id="daysBadge" class="text-xs font-bold chip px-3 py-1 rounded-full">0 أيام</span>
+    </div>
+    <div id="hist" class="flex flex-col gap-3 overflow-y-auto" style="max-height:62vh"></div>
+  </div>
+</section>
+</div>
+
+<div id="toast" class="fixed left-1/2 z-50 -translate-x-1/2 opacity-0 transition-opacity pointer-events-none" style="bottom:calc(20px + env(safe-area-inset-bottom,0px))">
+  <div id="toastT" class="bg-slate-900/90 text-white px-5 py-2.5 rounded-full text-sm font-bold"></div>
+</div>
+
+<script>
+const MEMBERS=[
+ {id:'nasma',name:'نسمة',icon:'🌸',c:'#e11d48',g:'radial-gradient(circle at 30% 25%,#fda4af,#f43f5e 50%,#9f1239)'},
+ {id:'mohamed',name:'محمد',icon:'🌿',c:'#059669',g:'radial-gradient(circle at 30% 25%,#6ee7b7,#10b981 50%,#065f46)'},
+ {id:'nasser',name:'ناصر',icon:'🌊',c:'#0284c7',g:'radial-gradient(circle at 30% 25%,#7dd3fc,#0ea5e9 50%,#075985)'},
+ {id:'batta',name:'بطة',icon:'🦆',c:'#d97706',g:'radial-gradient(circle at 30% 25%,#fde68a,#f59e0b 50%,#92400e)'}
+];
+const ADHKAR=["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","سُبْحَانَ اللَّهِ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ","لَا إِلَهَ إِلَّا اللَّهُ","اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"];
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('en-US');
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const arDate=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'})};
+
+let counts={}, dirty=new Set(), timers={}, db=null, active='nasma', dIdx=0, sound=true, actx=null;
+try{active=localStorage.getItem('na_active')||'nasma';dIdx=+localStorage.getItem('na_dhikr')||0;}catch(e){}
+if(!MEMBERS.some(m=>m.id===active))active='nasma';
+
+const val=(day,id)=>counts[day+'_'+id]||0;
+const mem=id=>MEMBERS.find(m=>m.id===id);
+
+function toast(t){$('toastT').textContent=t;$('toast').style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').style.opacity=0,2600)}
+function banner(t){const b=$('banner');b.textContent=t;b.classList.toggle('hidden',!t)}
+
+function beep(){
+  if(!sound)return;
+  try{
+    actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+    o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(220,t+.05);
+    g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);
+    o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.07);
+  }catch(e){}
+}
+function joy(){
+  const r=$('orb').getBoundingClientRect(),em=['💖','🌸','🐦','🦆'];
+  for(let i=0;i<3;i++){
+    const s=document.createElement('span');s.className='fl';
+    s.textContent=i?em[Math.floor(Math.random()*4)]:'💖';
+    s.style.left=(r.left+r.width/2+(Math.random()-.5)*110)+'px';
+    s.style.top=(r.top+r.height*.3)+'px';
+    s.style.fontSize=(18+Math.random()*10)+'px';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1700);
+  }
+}
+
+function save(day,id){
+  const key=day+'_'+id;dirty.add(key);clearTimeout(timers[key]);
+  timers[key]=setTimeout(async()=>{
+    if(!db){dirty.delete(key);return}
+    try{await db.doc('counts/'+key).set({d:day,m:id,n:counts[key]||0});}
+    catch(e){banner('تعذّر الحفظ، تأكد من الاتصال بالإنترنت.')}
+    dirty.delete(key);
+  },450);
+}
+function bump(delta){
+  const day=todayKey(),key=day+'_'+active,cur=counts[key]||0;
+  if(delta<0&&cur===0){toast('عداد '+mem(active).name+' اليوم صفر بالفعل');return}
+  counts[key]=cur+delta;save(day,active);
+  if(delta>0){navigator.vibrate&&navigator.vibrate(20);beep();joy()}else toast('تم خصم تسبيحة من '+mem(active).name);
+  render();
+}
+
+function render(){
+  const day=todayKey(),m=mem(active);
+  $('dateLbl').textContent=arDate(day);
+  const dayTot=MEMBERS.reduce((s,x)=>s+val(day,x.id),0);
+  $('totDay').textContent=fmt(dayTot);
+  $('totAll').textContent=fmt(Object.values(counts).reduce((s,n)=>s+n,0));
+  $('sndBtn').textContent=sound?'🔊':'🔇';
+  $('orb').style.background=m.g;$('orb').style.boxShadow='0 14px 30px -6px '+m.c+'88';
+  $('oIcon').textContent=m.icon;$('oCnt').textContent=fmt(val(day,active));
+  $('who').textContent=m.icon+' '+m.name;$('who').style.color=m.c;
+  $('dhikrTxt').textContent=ADHKAR[dIdx];
+
+  const sibs=$('sibs');sibs.innerHTML='';
+  MEMBERS.forEach(x=>{
+    const sel=x.id===active,b=document.createElement('button');
+    b.className='p-3 rounded-2xl border-2 flex flex-col items-center gap-1 transition-all'+(sel?' scale-105 shadow-md':'');
+    b.style.borderColor=sel?x.c:'var(--bd)';b.style.background=sel?x.c+'1f':'var(--chip)';
+    const a=document.createElement('span');a.className='text-2xl';a.textContent=x.icon;
+    const n=document.createElement('span');n.className='font-extrabold text-sm';n.textContent=x.name;if(sel)n.style.color=x.c;
+    const c=document.createElement('span');c.className='text-xs font-bold px-2 py-0.5 rounded-full chip tabular-nums';c.textContent=fmt(val(day,x.id));
+    b.append(a,n,c);
+    b.onclick=()=>{active=x.id;try{localStorage.setItem('na_active',x.id)}catch(e){}render()};
+    sibs.appendChild(b);
+  });
+
+  const ranked=MEMBERS.map(x=>({...x,n:val(day,x.id)})).sort((a,b)=>b.n-a.n),max=ranked[0].n;
+  const board=$('board');board.innerHTML='';
+  ranked.forEach((p,i)=>{
+    const lead=i===0&&p.n>0,row=document.createElement('div');
+    row.className='p-3 rounded-2xl border';row.style.borderColor=lead?'#fbbf24':'var(--bd)';row.style.background='var(--chip)';
+    const pct=max?Math.round(p.n/max*100):0;
+    const top=document.createElement('div');top.className='flex items-center justify-between mb-1.5';
+    const l=document.createElement('div');l.className='flex items-center gap-2 font-extrabold text-sm';
+    l.textContent=(lead?'👑':'#'+(i+1))+'  '+p.icon+' '+p.name+(lead?'  · المتصدر اليوم':'');
+    const r=document.createElement('b');r.className='tabular-nums';r.style.color=p.c;r.textContent=fmt(p.n);
+    top.append(l,r);
+    const bar=document.createElement('div');bar.className='w-full h-2.5 rounded-full overflow-hidden';bar.style.background='var(--bd)';
+    const f=document.createElement('div');f.className='h-full rounded-full transition-all duration-500';f.style.width=pct+'%';f.style.background=p.c;
+    bar.appendChild(f);row.append(top,bar);board.appendChild(row);
+  });
+  renderHist();
+}
+
+function renderHist(){
+  const days=[...new Set(Object.keys(counts).map(k=>k.slice(0,10)).concat(todayKey()))].sort().reverse();
+  $('daysBadge').textContent=days.length+' '+(days.length===1?'يوم':'أيام');
+  const box=$('hist');box.innerHTML='';
+  days.forEach(d=>{
+    const tot=MEMBERS.reduce((s,x)=>s+val(d,x.id),0),top=Math.max(...MEMBERS.map(x=>val(d,x.id)));
+    const c=document.createElement('div');c.className='p-3.5 rounded-2xl border';c.style.borderColor='var(--bd)';c.style.background='var(--chip)';
+    const h=document.createElement('div');h.className='flex items-center justify-between pb-2 mb-2 border-b';h.style.borderColor='var(--bd)';
+    const t=document.createElement('b');t.className='text-sm';t.textContent=arDate(d)+(d===todayKey()?' (اليوم)':'');
+    const s=document.createElement('b');s.className='tabular-nums text-emerald-600';s.textContent=fmt(tot);
+    h.append(t,s);
+    const g=document.createElement('div');g.className='grid grid-cols-2 sm:grid-cols-4 gap-2';
+    MEMBERS.forEach(x=>{
+      const v=val(d,x.id),w=top>0&&v===top,e=document.createElement('div');
+      e.className='flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-bold border';e.style.borderColor=w?'#fbbf24':'var(--bd)';
+      const a=document.createElement('span');a.textContent=x.icon+' '+x.name+(w?' 👑':'');
+      const b=document.createElement('span');b.className='tabular-nums';b.style.color=x.c;b.textContent=fmt(v);
+      e.append(a,b);g.appendChild(e);
+    });
+    c.append(h,g);box.appendChild(c);
+  });
+}
+
+function tab(n){
+  $('v1').classList.toggle('hidden',n!==1);$('v2').classList.toggle('hidden',n!==2);$('v2').classList.toggle('flex',n===2);
+  [['t1',1],['t2',2]].forEach(([id,k])=>{$(id).className='py-2.5 rounded-xl font-bold text-sm '+(n===k?'bg-emerald-600 text-white shadow-md':'')});
+}
+
+$('orb').onclick=()=>bump(1);
+$('undo').onclick=()=>bump(-1);
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+$('sndBtn').onclick=()=>{sound=!sound;if(sound)beep();render()};
+window.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&!['INPUT','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();bump(1)}
+});
+$('share').onclick=async()=>{
+  const day=todayKey(),r=MEMBERS.map(x=>({...x,n:val(day,x.id)})).sort((a,b)=>b.n-a.n);
+  let t='🌿 *تحدي نسمة عذب للتسبيح اليومي* 🌿\n📅 '+arDate(day)+'\n\n';
+  r.forEach((p,i)=>{t+=(i===0&&p.n>0?'👑':(i+1)+'.')+' '+p.icon+' *'+p.name+'*: '+fmt(p.n)+' تسبيحة\n'});
+  t+='\n✨ *مجموع اليوم:* '+fmt(r.reduce((s,p)=>s+p.n,0))+' تسبيحة\n🤲 تقبّل الله منا ومنكم صالح الأعمال!';
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+  toast('تم نسخ الملخص، الصقه في جروب الواتساب 📲');
+};
+
+ADHKAR.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t;$('dhikr').appendChild(o)});
+if(dIdx>=ADHKAR.length)dIdx=0;
+$('dhikr').value=dIdx;
+$('dhikr').onchange=e=>{dIdx=+e.target.value;try{localStorage.setItem('na_dhikr',dIdx)}catch(_){}render()};
+
+render();
+
+(async()=>{
+  const timer=setTimeout(()=>banner('الاتصال بقاعدة البيانات بطيء... العدّاد يعمل على جهازك مؤقتًا.'),10000);
+  try{
+    const V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
+    const {initializeApp}=await import(B+'firebase-app.js');
+    const F=await import(B+'firebase-firestore.js');
+    const app=initializeApp({
+      apiKey:"AIzaSyBeXvekAbtazXc0IifiN0JluKy4PeHH-Yw",
+      authDomain:"nasma-athb.firebaseapp.com",
+      projectId:"nasma-athb",
+      storageBucket:"nasma-athb.firebasestorage.app",
+      messagingSenderId:"206719856860",
+      appId:"1:206719856860:web:341b7a3178b682b3978419"
+    });
+    const fs=F.getFirestore(app);
+    db={doc:p=>({set:data=>F.setDoc(F.doc(fs,p),data)})};
+    F.onSnapshot(F.collection(fs,'counts'),snap=>{
+      clearTimeout(timer);banner('');
+      snap.docs.forEach(s=>{
+        if(dirty.has(s.id))return;
+        const x=s.data();if(x&&typeof x.n==='number')counts[s.id]=x.n;
+      });
+      render();
+    },()=>banner('تعذّرت قراءة البيانات المشتركة. تأكد من قواعد Firestore.'));
+  }catch(e){clearTimeout(timer);banner('تعذّر الاتصال بقاعدة البيانات، العدّاد يعمل على جهازك فقط.')}
+})();
+</script>
+</body>
+</html>
